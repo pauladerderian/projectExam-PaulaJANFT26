@@ -1,11 +1,53 @@
 /* Placeholder Values */
-
 :root {
---color-primary: #222222;
---color-bg: #ffffff;
---color-text: #222222;
---font-main: system-ui, sans-serif;
---space-s: 0.5rem;
---space-m: 1rem;
---space-l: 2rem;
+
+/* ===== Colors ===== */
+  --color-primary: #4B0082;    /* nav, buttons, stars */
+    --color-text: #121212;
+  --color-bg: #FDFFFC;         /* page background + logo */
+  --color-sale: #B22222;       /* "contrast": sale badge + sale price */
+  --color-neutral: #606364;    /* old price, helper text */
+    --color-accent: #25A2A2;
+  --color-secondary: #9D79B7;  /* light purple */
+  --color-fill: #FBF4E4;       /* cream, for cards or sections */
+    --color-border: #DFE4E5;
+
+  /* ===== Fonts ===== */
+  --font-brand: "Mali", cursive;        /* logo, H1, H2 */
+  --font-main: "Manjari", sans-serif;   /* everything else */
+
+  /* ===== Font sizes (mobile first) ===== */
+  --size-logo: 2rem;      /* 32px */
+  --size-h1: 2rem;        /* 32px */
+  --size-h2: 1.625rem;    /* 26px */
+  --size-h3: 1.25rem;     /* 20px */
+  --size-h4: 1.125rem;    /* 18px */
+  --size-large: 1.0625rem;/* 17px */
+  --size-body: 1rem;      /* 16px */
+  --size-small: 0.875rem; /* 14px */
+  --size-price: 1.125rem; /* 18px */
+  --size-price-old: 0.875rem; /* 14px */
+
+  /* ===== Spacing (multiples of 8) ===== */
+  --space-xs: 0.5rem;  /* 8px */
+  --space-s: 1rem;     /* 16px */
+  --space-m: 1.5rem;   /* 24px */
+  --space-l: 2rem;     /* 32px */
+  --space-xl: 4rem;    /* 64px */
+
+  --radius: 1rem;      /* 16px */
+}
+
+/* ===== Desktop sizes ===== */
+@media (min-width: 1024px) {
+    :root {
+    --size-logo: 2.5rem;    /* 40px */
+    --size-h1: 3rem;        /* 48px */
+    --size-h2: 2.25rem;     /* 36px */
+    --size-h3: 1.5rem;      /* 24px */
+    --size-h4: 1.25rem;     /* 20px */
+    --size-large: 1.125rem; /* 18px */
+    --size-price: 1.25rem;  /* 20px */
+    --size-price-old: 1rem; /* 16px */
+    }
 }

@@ -404,6 +404,19 @@ main { flex: 1; }
     color: var(--color-neutral);
 }
 
+.no-reviews {
+    font-size: var(--size-small);
+    color: var(--color-neutral);
+    min-height: 1.25rem; 
+}
+
+.error-message {
+    grid-column: 1 / -1; 
+    text-align: center;
+    color: var(--color-sale);
+    padding: var(--space-l);
+}
+
 
 /* ==== Desktop ==== */
 @media (min-width: 1024px) {
@@ -484,8 +497,8 @@ main { flex: 1; }
         padding: var(--space-m) var(--space-s);
     }
 
-    .card-rating { justify-content: center; }
-    
+    .card-rating { justify-content: center ; }
+
     /* Prices side by side, old price on the left */
     .price-row {
         flex-direction: row;

@@ -1,21 +1,46 @@
+// ==========================================
+// MAIN – runs on every page (header + footer)
+// ==========================================
+
 import { isLoggedIn, getCart, logout } from "./storage.js";
 
-const root = document.body.dataset.root; // "./" or "../"
+// "./" on the home page, "../" on pages inside folders
+const root = document.body.dataset.root;
 
+
+// ---------- HEADER ----------
 function renderHeader() {
-const header = document.querySelector("#site-header");
+  // Count all items in the cart
+  const cart = getCart();
+  let cartCount = 0;
 
-  // Count all items in the cart (adding up the quantities)
-const cartCount = getCart().reduce((total, item) => total + item.quantity, 0);
+  for (const item of cart) {
+    cartCount = cartCount + item.quantity;
+  }
 
-  // "Cart" when logged out, "Cart (2)" when logged in
-const cartText = isLoggedIn() ? `Cart (${cartCount})` : "Cart";
+  // Cart text: "Cart" or "Cart (3)"
+  let cartText = "Cart";
 
-  // Different links for logged in / logged out
-const accountLinks = isLoggedIn()
-    ? `<li><button id="logout-btn" class="nav-link">Log out</button></li>`
-    : `<li><a href="${root}account/register.html" class="nav-link">Register</a></li>
-      <li><a href="${root}account/login.html" class="nav-link">Log in</a></li>`;
+  if (isLoggedIn()) {
+    cartText = `Cart (${cartCount})`;
+  }
+
+  // Account links: logged in or logged out
+  let accountLinks = "";
+
+  if (isLoggedIn()) {
+    accountLinks = `
+      <li><button id="logout-btn" class="nav-link">Log out</button></li>
+    `;
+  } else {
+    accountLinks = `
+      <li><a href="${root}account/register.html" class="nav-link">Register</a></li>
+      <li><a href="${root}account/login.html" class="nav-link">Log in</a></li>
+    `;
+  }
+
+  // Put the nav HTML inside the empty <header>
+  const header = document.querySelector("#site-header");
 
   header.innerHTML = `
     <nav class="nav">
@@ -33,33 +58,51 @@ const accountLinks = isLoggedIn()
     </nav>
   `;
 
-  // Mobile menu: open / close
-const toggle = header.querySelector(".menu-toggle");
-const menu = header.querySelector(".nav-menu");
-    toggle.addEventListener("click", () => {
-        const isOpen = menu.classList.toggle("is-open");
-        toggle.setAttribute("aria-expanded", isOpen);
-        toggle.textContent = isOpen ? "Close" : "Menu";
-});
+  // Mobile menu: open and close when "Menu" is clicked
+  const toggle = header.querySelector(".menu-toggle");
+  const menu = header.querySelector(".nav-menu");
 
-  // Log out button (only exists when logged in)
-    const logoutBtn = header.querySelector("#logout-btn");
-    if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
-    logout();
-    window.location.href = `${root}index.html`;
+  toggle.addEventListener("click", function () {
+    menu.classList.toggle("is-open");
+
+    if (menu.classList.contains("is-open")) {
+      toggle.textContent = "Close";
+      toggle.setAttribute("aria-expanded", "true");
+    } else {
+      toggle.textContent = "Menu";
+      toggle.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Log out button (it only exists when logged in)
+  const logoutBtn = header.querySelector("#logout-btn");
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", function () {
+      logout();
+      window.location.href = root + "index.html";
     });
-}
+  }
 }
 
+
+// ---------- FOOTER ----------
 function renderFooter() {
-    const footer = document.querySelector("#site-footer");
-    footer.innerHTML = `
-    <a href="${root}index.html" class="logo">mello.</a>
-    <ul>
+  const footer = document.querySelector("#site-footer");
+
+  footer.innerHTML = `
+    <div class="footer-top">
+      <a href="${root}index.html" class="logo">mello.</a>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms and Conditions</a></li>
+    </ul>
     <p class="footer-copy">© 2026 Mello – Project Exam, Noroff</p>
-    `;
+  `;
 }
 
+
+// ---------- RUN ----------
 renderHeader();
 renderFooter();

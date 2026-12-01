@@ -14,8 +14,90 @@
 <body data-root="./">
     <header id="site-header"></header>
     <main>
-        <h1>Home</h1>
+    <!-- ==== CAROUSEL ==== -->
+    <section class="carousel container" aria-label="Featured products">
+        <div class="carousel-card">
+
+            <div class="carousel-image">
+                <img src="https://static.noroff.dev/api/online-shop/23-earrings-gold.jpg"
+        alt="Gold Earrings">
+        <span class="sale-badge">SALE</span>
+
+        <button class="carousel-btn carousel-btn-prev" aria-label="Previous product">&lt;</button>
+        <button class="carousel-btn carousel-btn-next" aria-label="Next product">&gt;</button>
+
+                <div class="carousel-dots" aria-hidden="true">
+                    <span class="dot is active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+            <div class="carousel-info">
+                <p class="carousel-tags">fashion | jewelry</p>
+                <h2 class="carousel-title">Gold Earrings</h2>
+                <p class="price-row" carousel-price">
+                    <span class="price-new">799.99 kr</span>
+                    <del class="price-old">999.99 kr</del>
+                </p>
+                <a href="product/index.html?id=95dc28de-9ef6-4c67-808b-6431a5de43e8" class="btn btn-primary">View product</a>
+            </div>
+        </div>
+    </section>
+    <!-- Tagline (the page's main title) -->
+    <h1 class="tagline">keep it mello.</h1>
+    <section class="products container">
+        <h2 class="section-title">Products</h2>
+
+        <ul class="product-grid">
+            <li>
+                <a href="product/index.html?id=109566af-c5c2-4f87-86cb-76f36fb8d378" class="product-card">
+                    <div class="card-image">
+                        <img src="https://static.noroff.dev/api/online-shop/1-perfume-white.jpg" alt="Vanilla Perfume">
+                        <span class="sale-badge">SALE</span>
+                    </div>
+
+                    <div class="card-info">
+                        <h3 class="card-name">Vanilla Perfume</h3>
+                        <div class="card-rating" role="img" aria-label="Rated 5 out of 5">
+                            <img src="images/icons/star-full.svg" alt="">
+                            <img src="images/icons/star-full.svg" alt="">
+                            <img src="images/icons/star-full.svg" alt="">
+                            <img src="images/icons/star-full.svg" alt="">
+                            <img src="images/icons/star-full.svg" alt="">
+                        </div>
+
+                        <p class="price-row">
+                            <span class="price-new">2 079.99 kr</span>
+                            <del class="price-old">2 599.99 kr</del>
+                        </p>
+                    </div>
+                </a>
+            </li>
+            <li>
+                <a href="product/index.html?id=REPLACE" class="product-card">
+                    <div class="card-image">
+                        <img src="https://static.noroff.dev/api/online-shop/20-external-hard-drive.jpg" alt="External Hard Drive">
+                    </div>
+
+                    <div class="card-info">
+                        <h3 class="card-name">External Hard Drive</h3>
+                        <div class="card-rating" role="img" aria-label="Rated 4.5 out of 5">
+                            <img src="images/icons/star-full.svg" alt="">
+                            <img src="images/icons/star-full.svg" alt="">
+                            <img src="images/icons/star-full.svg" alt="">
+                            <img src="images/icons/star-full.svg" alt="">
+                            <img src="images/icons/star-half.svg" alt="">
+                        </div>
+                        <p class="price-row">
+                            <span class="price-new price-normal">149.99 kr</span>
+                        </p>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </section>
     </main>
+
     <footer id="site-footer"></footer>
     <script src="js/main.js" type="module"></script>
 </body>

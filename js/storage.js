@@ -1,19 +1,35 @@
-// Get the saved login token (or null if logged out)
+// ==========================================
+// STORAGE – reading and writing localStorage
+// ==========================================
+
+// Get the saved login token (or null if there is none)
 export function getToken() {
     return localStorage.getItem("token");
 }
 
-// Is the user logged in?
+// Check if the user is logged in (true or false)
 export function isLoggedIn() {
-    return Boolean(getToken());
+    const token = getToken();
+
+    if (token) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
-// Get the cart (an empty list if there's nothing saved)
+// Get the cart as a list (or an empty list if there is no cart)
 export function getCart() {
-    return JSON.parse(localStorage.getItem("cart")) || [];
+    const savedCart = localStorage.getItem("cart");
+
+    if (savedCart) {
+        return JSON.parse(savedCart);
+    } else {
+        return [];
+    }
 }
 
-// Log out: remove the token and user
+// Log out: erase the token and the user
 export function logout() {
     localStorage.removeItem("token");
     localStorage.removeItem("user");

@@ -1,5 +1,7 @@
 body {
-font-family: var(--font-main);
-color: var(--color-text);
-background-color: var(--color-bg);
+    font-family: var(--font-main);
+    font-size: var(--size-body);
+    line-height: 1.5;
+    color: var(--color-text);
+    background-color: var(--color-bg);
 }

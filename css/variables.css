@@ -1,53 +1,60 @@
-/* Placeholder Values */
-:root {
+/* ==========================================
+VARIABLES – Mello
+   ========================================== */
 
-/* ===== Colors ===== */
-  --color-primary: #4B0082;    /* nav, buttons, stars */
-    --color-text: #121212;
+:root {
+  /* ===== Colors ===== */
+  --color-primary: #4B0082;    /* nav, buttons, stars, links */
+  --color-text: #121212;       /* main text */
   --color-bg: #FDFFFC;         /* page background + logo */
-  --color-sale: #B22222;       /* "contrast": sale badge + sale price */
-  --color-neutral: #606364;    /* old price, helper text */
-    --color-accent: #25A2A2;
-  --color-secondary: #9D79B7;  /* light purple */
+  --color-sale: #B22222;       /* sale badge + sale price */
+  --color-neutral: #606364;    /* old price, helper text, input borders */
+  --color-accent: #25A2A2;     /* icons, decoration (not small text) */
+  --color-secondary: #9D79B7;  /* light purple (not small text) */
   --color-fill: #FBF4E4;       /* cream, for cards or sections */
-    --color-border: #DFE4E5;
+  --color-border: #DFE4E5;     /* card borders, dividers */
 
   /* ===== Fonts ===== */
   --font-brand: "Mali", cursive;        /* logo, H1, H2 */
   --font-main: "Manjari", sans-serif;   /* everything else */
 
-  /* ===== Font sizes (mobile first) ===== */
-  --size-logo: 2rem;      /* 32px */
-  --size-h1: 2rem;        /* 32px */
-  --size-h2: 1.625rem;    /* 26px */
-  --size-h3: 1.25rem;     /* 20px */
-  --size-h4: 1.125rem;    /* 18px */
-  --size-large: 1.0625rem;/* 17px */
-  --size-body: 1rem;      /* 16px */
-  --size-small: 0.875rem; /* 14px */
-  --size-price: 1.125rem; /* 18px */
+  /* ===== Font sizes (mobile) ===== */
+  --size-logo: 2rem;          /* 32px */
+  --size-h1: 2rem;            /* 32px */
+  --size-h2: 1.625rem;        /* 26px */
+  --size-h3: 1.25rem;         /* 20px */
+  --size-h4: 1.125rem;        /* 18px */
+  --size-large: 1.0625rem;    /* 17px */
+  --size-body: 1rem;          /* 16px */
+  --size-small: 0.875rem;     /* 14px */
+  --size-button: 1rem;        /* 16px */
+  --size-label: 0.875rem;     /* 14px */
+  --size-price: 1.125rem;     /* 18px */
   --size-price-old: 0.875rem; /* 14px */
 
   /* ===== Spacing (multiples of 8) ===== */
-  --space-xs: 0.5rem;  /* 8px */
-  --space-s: 1rem;     /* 16px */
-  --space-m: 1.5rem;   /* 24px */
-  --space-l: 2rem;     /* 32px */
-  --space-xl: 4rem;    /* 64px */
+  --space-xs: 0.5rem;   /* 8px */
+  --space-s: 1rem;      /* 16px */
+  --space-m: 1.5rem;    /* 24px */
+  --space-l: 2rem;      /* 32px */
+  --space-xl: 4rem;     /* 64px */
 
-  --radius: 1rem;      /* 16px */
+  /* ===== Other ===== */
+  --radius: 1rem;            /* 16px, cards and images */
+  --radius-small: 0.5rem;    /* 8px, buttons and badges */
+  --max-width: 76rem;        /* 1216px, content width */
 }
 
 /* ===== Desktop sizes ===== */
 @media (min-width: 1024px) {
     :root {
-    --size-logo: 2.5rem;    /* 40px */
-    --size-h1: 3rem;        /* 48px */
-    --size-h2: 2.25rem;     /* 36px */
-    --size-h3: 1.5rem;      /* 24px */
-    --size-h4: 1.25rem;     /* 20px */
-    --size-large: 1.125rem; /* 18px */
-    --size-price: 1.25rem;  /* 20px */
-    --size-price-old: 1rem; /* 16px */
+    --size-logo: 2.5rem;       /* 40px */
+    --size-h1: 3rem;           /* 48px */
+    --size-h2: 2.25rem;        /* 36px */
+    --size-h3: 1.5rem;         /* 24px */
+    --size-h4: 1.25rem;        /* 20px */
+    --size-large: 1.125rem;    /* 18px */
+    --size-price: 1.25rem;     /* 20px */
+    --size-price-old: 1rem;    /* 16px */
     }
 }

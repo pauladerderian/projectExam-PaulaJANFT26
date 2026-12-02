@@ -946,6 +946,10 @@ main { flex: 1; }
     display: none;                      
 }
 
+.cart-layout[hidden] {
+    display: none;
+}
+
 /* ==== Desktop ==== */
 @media (min-width: 1024px) {
     .menu-toggle {

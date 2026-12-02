@@ -2,7 +2,7 @@
 // MAIN – runs on every page (header + footer)
 // ==========================================
 
-import { isLoggedIn, getCart, logout } from "./storage.js";
+import { isLoggedIn, getCartCount, logout } from "./storage.js";
 
 // "./" on the home page, "../" on pages inside folders
 const root = document.body.dataset.root;
@@ -11,12 +11,7 @@ const root = document.body.dataset.root;
 // ---------- HEADER ----------
 function renderHeader() {
   // Count all items in the cart
-  const cart = getCart();
-  let cartCount = 0;
-
-  for (const item of cart) {
-    cartCount = cartCount + item.quantity;
-  }
+  const cartCount = getCartCount();
 
   // Cart text: "Cart" or "Cart (3)"
   let cartText = "Cart";

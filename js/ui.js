@@ -41,3 +41,27 @@ return `
     </div>
 `;
 }
+
+// Toast message for 2.5 seconds.
+// If a button is given, the toast appears right under that button.
+export function showToast(message, button) {
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.setAttribute("role", "status");
+    toast.textContent = message;
+
+    if (button) {
+    // Measure where the button is on the screen
+    const rect = button.getBoundingClientRect();
+
+    toast.classList.add("toast-anchored");
+    toast.style.top = rect.bottom + 8 + "px";                
+    toast.style.left = rect.left + rect.width / 2 + "px";    
+    }
+
+document.body.appendChild(toast);
+
+setTimeout(function () {
+    toast.remove();
+}, 2500);
+}

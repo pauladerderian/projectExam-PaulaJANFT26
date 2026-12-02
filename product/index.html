@@ -21,96 +21,18 @@
     </a>
 
     <!-- Product -->
-    <article class="product">
-        <div class="product-image">
-            <img src="https://static.noroff.dev/api/online-shop/23-earrings-gold.jpg" alt="Gold Earrings">
-            <span class="sale-badge">SALE</span>
-        </div>
-
-        <div class="product-info">
-            <p class="product-tags">fashion | jewelry</p>
-            <h1 class="product-title">Gold Earrings</h1>
-
-            <div class="product-rating">
-                <div class="card-rating" role="img" aria-label="Rated 4.5 out of 5">
-                    <img src="../images/icons/star-full.svg" alt="">
-                    <img src="../images/icons/star-full.svg" alt="">
-                    <img src="../images/icons/star-full.svg" alt="">
-                    <img src="../images/icons/star-full.svg" alt="">
-                    <img src="../images/icons/star-half.svg" alt="">                    
-                </div>
-                <span class="review-count">3 reviews</span>
-            </div>
-
-            <p class="price-row product-price">
-                <span class="price-new">799.99 kr</span>
-                <del class="price-old">999.99 kr</del>
-            </p>
-
-            <div class="product-description">
-                <h2>Description</h2>
-                <p>Elegant gold earrings with a minimalist design, perfect for any occasion.</p>
-            </div>
-
-            <div class="product-actions">
-                <a href="../account/login.html" class="btn btn-primary">Log in</a>
-                <button class="btn btn-secondary" id="share-btn">Share</button>
-                <p class="action-hint">Log in to add to your cart</p>
-            </div>
-        </div>
+    <article class="product" id="product">
+        <p>Loading product…</p>
     </article>
 
     <!-- Reviews -->
     <section class="reviews">
         <h2 class="reviews-title">Reviews</h2>
-
-        <ul class="review-list">
-            <li class="review-card">
-                <div class="review-header">
-                    <span class="avatar" aria-hidden="true">E</span>
-                    <p class="review-name">Emma K.</p>
-                    <div class="card-rating" role="img" aria-label="Rated 5 out of 5">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-full.svg" alt="">
-                    </div>
-                </div>
-                <p class="review-text">“Love these earrings, they're so elegant and versatile.”</p>
-            </li>
-            <li class="review-card">
-                <div class="review-header">
-                    <span class="avatar" aria-hidden="true">J</span>
-                    <p class="review-name">John P.</p>
-                    <div class="card-rating" role="img" aria-label="Rated 4 out of 5">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-empty.svg" alt="">
-                    </div>
-                </div>
-                <p class="review-text">“Love these earrings, they're so elegant and versatile.”</p>
-            </li>
-            <li class="review-card">
-                <div class="review-header">
-                    <span class="avatar" aria-hidden="true">M</span>
-                    <p class="review-name">Maggie T.</p>
-                    <div class="card-rating" role="img" aria-label="Rated 5 out of 5">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-full.svg" alt="">
-                        <img src="../images/icons/star-full.svg" alt="">
-                    </div>
-                </div>
-                <p class="review-text">“Love these earrings, they're so elegant and versatile.”</p>
-            </li>
-        </ul>
+        <ul class="review-list" id="review-list"></ul>
     </section>
     </main class="container product-page">
     <footer id="site-footer"></footer>
     <script src="../js/main.js" type="module"></script>
+    <script src="../js/product.js" type="module"></script>
 </body>
 </html>

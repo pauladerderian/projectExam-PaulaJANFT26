@@ -29,3 +29,42 @@ export async function getProduct(id) {
     const json = await response.json();
     return json.data;
 }
+
+// Create a new account
+export async function registerUser(userData) {
+const response = await fetch(API_BASE + "/auth/register", {
+    method: "POST",
+    headers: {
+    "Content-Type": "application/json",
+    },
+    body: JSON.stringify(userData),
+});
+
+const json = await response.json();
+
+if (!response.ok) {
+    throw new Error(json.errors[0].message);
+}
+
+return json.data;
+}
+
+
+// Log in and get a token
+export async function loginUser(credentials) {
+const response = await fetch(API_BASE + "/auth/login", {
+    method: "POST",
+    headers: {
+    "Content-Type": "application/json",
+    },
+    body: JSON.stringify(credentials),
+});
+
+const json = await response.json();
+
+if (!response.ok) {
+    throw new Error(json.errors[0].message);
+}
+
+return json.data;
+}

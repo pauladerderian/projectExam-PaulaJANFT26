@@ -54,25 +54,42 @@ export function getCartCount() {
 
 // Add a product to the cart (or add 1 more if it's already there)
 export function addToCart(product) {
-    const cart = getCart();
+const cart = getCart();
 
   // Is this product already in the cart?
-    const existingItem = cart.find(function (item) {
-    return item.id === product.id;
+const existingItem = cart.find(function (item) {
+return item.id === product.id;
     });
 
-    if (existingItem) {
+if (existingItem) {
     existingItem.quantity = existingItem.quantity + 1;
     } else {
-    cart.push({
-        id: product.id,
-        title: product.title,
-        image: product.image.url,
-        price: product.price,
-        discountedPrice: product.discountedPrice,
-        quantity: 1,
-    });
-    }
+        cart.push({
+            id: product.id,
+            title: product.title,
+            image: product.image.url,
+            price: product.price,
+            discountedPrice: product.discountedPrice,
+            quantity: 1,
+            });
+}
 
     saveCart(cart);
+}
+
+// Save the login: the token, and the user's name and email
+export function saveLogin(token, user) {
+localStorage.setItem("token", token);
+localStorage.setItem("user", JSON.stringify(user));
+}
+
+// Get the saved user (or null)
+export function getUser() {
+const savedUser = localStorage.getItem("user");
+
+if (savedUser) {
+    return JSON.parse(savedUser);
+} else {
+    return null;
+}
 }

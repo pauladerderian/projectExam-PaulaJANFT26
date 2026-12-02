@@ -638,6 +638,126 @@ main { flex: 1; }
     white-space: nowrap;
 }
 
+/* ==== Forms (register, log in, checkout) ==== */
+.form-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-s);
+}
+
+.form-title {
+    font-family: var(--font-brand);
+    font-size: var(--size-h1);
+}
+
+.form-switch {
+    color: var(--color-text);
+    margin-bottom: var(--space-s);
+}
+
+.form-switch:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.form-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    width: 100%;
+    max-width: 30rem;              
+    padding: var(--space-m) var(--space-s);
+    background-color: var(--color-bg);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(18, 18, 18, 0.15);
+    text-align: left;             
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.form-field label {
+    font-size: var(--size-label);
+    font-weight: 700;
+}
+
+.form-field input {
+    min-height: 3rem;            
+    padding: 0 var(--space-s);
+    font-family: var(--font-main);
+    font-size: var(--size-body);  
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-neutral);
+    border-radius: var(--radius-small);
+}
+
+.form-field input::placeholder {
+    color: var(--color-neutral);
+}
+
+/* Hover */
+.form-field input:hover {
+    border-color: var(--color-text);
+}
+
+/* Focus (clicked into, or reached with Tab) */
+.form-field input:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 2px var(--color-secondary);
+}
+
+.field-hint {
+    font-size: var(--size-small);
+    color: var(--color-neutral);
+}
+
+/* Error state */
+.form-field.is-invalid input {
+    border-color: var(--color-sale);
+    box-shadow: 0 0 0 1px var(--color-sale);
+}
+
+.form-field.is-invalid .field-hint {
+    color: var(--color-sale);
+}
+
+/* Success state */
+.form-field.is-valid input {
+    border-color: var(--color-accent);
+}
+
+/* Message from the API */
+.form-message {
+    font-size: var(--size-small);
+    color: var(--color-sale);
+    text-align: center;
+}
+
+.form-message:empty {
+    display: none;                 
+}
+
+.form-card .btn {
+    align-self: center;           
+    min-width: 10rem;             
+}
+
+.form-message.is-success {
+    color: var(--color-text);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 /* ==== Desktop ==== */
 @media (min-width: 1024px) {
     .menu-toggle {

@@ -13,10 +13,64 @@
 </head>
 <body data-root="../">
     <header id="site-header"></header>
-    <main>
-        <h1>Register Page</h1>
-    </main>
+<main class="container form-page">
+    <h1 class="form-title">Create an account</h1>
+    <a href="login.html" class="form-switch">Already have an account? Log in here</a>
+
+    <form class="form-card" id="register-form" novalidate>
+    <!-- Name -->
+    <div class="form-field">
+        <label for="name">Name</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your username"
+            autocomplete="username"
+            aria-describedby="name-hint"
+            required
+        >   
+        <p class="field-hint" id="name-hint">Letters, numbers and _ only. Ex: john_doe</p>
+    </div>
+
+    <!-- Email -->
+    <div class="form-field">
+        <label for="email">E-mail</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Your email"
+            autocomplete="email"
+            aria-describedby="email-hint"
+            required
+        >
+        <p class="field-hint" id="email-hint">Must be a stud.noroff.no email</p>
+    </div>
+
+    <!-- Password -->
+    <div class="form-field">
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Type your password"
+            autocomplete="new-password"
+            aria-describedby="password-hint"
+            required
+        >
+        <p class="field-hint" id="password-hint">At least 8 characters</p>
+    </div>
+
+    <!-- Message from the API (empty for now) -->
+    <p class="form-message" id="form-message" role="alert"></p>
+
+    <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+</main>
     <footer id="site-footer"></footer>
     <script src="../js/main.js" type="module"></script>
+    <script src="../js/register.js" type="module"></script>
 </body>
 </html>

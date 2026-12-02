@@ -417,6 +417,26 @@ main { flex: 1; }
     padding: var(--space-l);
 }
 
+/* ==== Carousel animation ==== */
+.carousel-image img,
+.carousel-info {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* While changing: fade out and slide a little to the left */
+.carousel-card.is-changing .carousel-image img,
+.carousel-card.is-changing .carousel-info {
+    opacity: 0;
+    transform: translateX(-16px);
+}
+
+/* For people who turned off animations on their device */
+@media (prefers-reduced-motion: reduce) {
+    .carousel-image img,
+    .carousel-info {
+        transition: none;
+    }
+}
 
 /* ==== Desktop ==== */
 @media (min-width: 1024px) {

@@ -13,9 +13,92 @@
 </head>
 <body data-root="../">
     <header id="site-header"></header>
-    <main>
-        <h1>Cart Page</h1>
-    </main>
+<main class="container cart-page">
+    <h1 class="page-title">Your Cart</h1>
+
+<!-- ==== Cart with items ==== -->
+    <div class="cart-layout" id="cart-content">
+
+    <!-- Items -->
+        <section class="cart-items" aria-labelledby="items-title">
+            <h2 class="items-title" id="items-title">Items (3)</h2>
+
+            <ul class="cart-list" id="cart-list">
+                <li class="cart-item">
+                    <img class="cart-item-image" src="https://static.noroff.dev/api/online-shop/23-earrings-gold.jpg" alt="">
+
+                    <div class="cart-item-info">
+                        <h3 class="cart-item-name">Gold Earrings</h3>
+                        <p class="price-row cart-item-price">
+                            <span class="price-new">799.99 kr</span>
+                            <del class="price-old">999.99 kr</del>
+                        </p>
+                    </div>
+
+                    <div class="cart-item-actions">
+                        <div class="qty-selector">
+                            <button class="qty-btn" aria-label="Decrease quantity of Gold Earrings" disabled>−</button>
+                            <span class="qty-value">1</span>
+                            <button class="qty-btn" aria-label="Increase quantity of Gold Earrings">+</button>
+                        </div>
+                        <button class="remove-btn">Remove item</button>
+                    </div>
+                </li>
+
+                <li class="cart-item">
+                    <img class="cart-item-image" src="https://static.noroff.dev/api/online-shop/7-shoes-white.jpg" alt="">
+
+                    <div class="cart-item-info">
+                        <h3 class="cart-item-name">White sneakers</h3>
+                        <p class="price-row cart-item-price">
+                            <span class="price-new price-normal">695.99 kr</span>
+                        </p>
+                    </div>
+
+                    <div class="cart-item-actions">
+                        <div class="qty-selector">
+                            <button class="qty-btn" aria-label="Decrease quantity of White sneakers">−</button>
+                            <span class="qty-value">2</span>
+                            <button class="qty-btn" aria-label="Increase quantity of White sneakers">+</button>
+                        </div>
+                        <button class="remove-btn">Remove item</button>
+                    </div>
+                </li>
+            </ul>
+
+            <button class="btn btn-secondary clear-cart-btn" id="clear-cart-btn">Clear cart</button>
+        </section>
+
+    <!-- Order summary -->
+        <aside class="summary" aria-labelledby="summary-title">
+            <h2 class="summary-title" id="summary-title">Order Summary</h2>
+
+            <div class="summary-list">
+                <p class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">2 191.97 kr</span>
+                </p>
+                <p class="summary-row">
+                    <span>Delivery</span>
+                    <span>0 kr</span>
+                </p>
+                <p class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="summary-total">2 191.97 kr</span>
+                </p>
+            </div>
+
+            <a href="../checkout/index.html" class="btn btn-primary summary-btn">Proceed to Checkout</a>
+        </aside>
+    </div>
+
+<!-- ==== Empty cart (hidden for now) ==== -->
+    <div class="cart-empty" id="cart-empty" hidden>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything yet.</p>
+        <a href="../index.html" class="btn btn-primary">Start shopping</a>
+    </div>
+</main>
     <footer id="site-footer"></footer>
     <script src="../js/main.js" type="module"></script>
 </body>

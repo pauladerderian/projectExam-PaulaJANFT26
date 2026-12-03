@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Success | Shop name</title>
+    <title>Success | Mello.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Manjari:wght@400;700&display=swap" rel="stylesheet">
@@ -11,11 +11,21 @@
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-    <header></header>
-    <main>
-        <h1>Success Page</h1>
-    </main>
+<body data-root="../">
+    <header id="site-header"></header>
+    <main class="container success-page">
+        <div class="success-icon" aria-hidden="true">
+            <img src="../images/icons/check.svg" alt="">
+        </div>
+
+        <h1 class="page-title">Thank you for your order!</h1>
+
+        <div class="success-text">
+            <p>Your items are on their way.</p>
+            <p>We've sent a confirmation to your email.</p>
+        </div>
+        <a href="../index.html" class="btn btn-primary">Back to shop</a>
+</main>
     <footer></footer>
     <script src="../js/main.js" type="module"></script>
 </body>

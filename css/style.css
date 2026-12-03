@@ -950,6 +950,100 @@ main { flex: 1; }
     display: none;
 }
 
+/* ==== Checkout ==== */
+.checkout-layout {
+    display: flex;
+    flex-direction: column;    
+    gap: var(--space-l);
+}
+
+.checkout-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+}
+
+.checkout-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+}
+
+.checkout-subtitle {
+    font-size: var(--size-h3);
+}
+
+/* Two fields side by side */
+.field-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+}
+
+/* Payment */
+.payment {
+    border: none;               
+    padding: 0;
+    gap: var(--space-s);
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    cursor: pointer;
+}
+
+.payment-option input {
+    width: 1.25rem;             
+    height: 1.25rem;
+    accent-color: var(--color-primary);   
+    cursor: pointer;
+}
+
+.payment.is-invalid .payment-hint {
+    color: var(--color-sale);
+}
+
+/* Summary items */
+
+.summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);        /* more space inside the summary (was 24px) */
+    padding: var(--space-l);    /* 32px (was 24px) */
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(18, 18, 18, 0.1);
+}
+
+.summary-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    padding-bottom: var(--space-m);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+}
+
+.summary-item img {
+    width: 5rem;                
+    height: 5rem;
+    object-fit: cover;
+    border-radius: var(--radius-small);
+}
+
+.summary-item-name {
+    font-size: var(--size-h4);
+    margin-bottom: var(--space-xs);
+}
+
 /* ==== Desktop ==== */
 @media (min-width: 1024px) {
     .menu-toggle {
@@ -1073,5 +1167,26 @@ main { flex: 1; }
             "image actions";
         padding: var(--space-m);
         column-gap: var(--space-m);
+    }
+
+    /* Checkout: form left, summary right */
+    .checkout-layout {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 6rem;
+        align-items: start;
+    }
+
+    .field-row {
+        flex-direction: row;
+    }
+
+    .field-row .form-field {
+        flex: 1;                
+    }
+
+    .checkout-page .summary {
+        position: sticky;
+        top: var(--space-l);   
     }
 }

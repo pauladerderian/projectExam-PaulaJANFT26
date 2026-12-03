@@ -13,10 +13,111 @@
 </head>
 <body data-root="../">
     <header id="site-header"></header>
-    <main>
-        <h1>Checkout Page</h1>
-    </main>
+<main class="container checkout-page">
+    <a href="../cart/index.html" class="back-link">
+        <span class="round-btn" aria-hidden="true">&lt;</span>
+        Back to cart
+    </a>
+
+    <h1 class="page-title">Checkout</h1>
+
+    <form class="checkout-layout" id="checkout-form" novalidate>
+
+    <!-- ==== Left: delivery + payment ==== -->
+        <div class="checkout-details">
+
+            <section class="checkout-section">
+                <h2 class="checkout-subtitle">Delivery Information</h2>
+
+                <div class="form-field">
+                    <label for="full-name">Full name</label>
+                    <input type="text" id="full-name" name="fullName" placeholder="Type your name" autocomplete="name" aria-describedby="full-name-hint" required>
+                    <p class="field-hint" id="full-name-hint">Ex. John Doe</p>
+                </div>
+
+                <div class="field-row">
+                    <div class="form-field">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="Type your e-mail" autocomplete="email" aria-describedby="email-hint" required>
+                        <p class="field-hint" id="email-hint">Ex. hello@mello.com</p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+47..." autocomplete="tel" aria-describedby="phone-hint" required>
+                        <p class="field-hint" id="phone-hint">Ex. +47 901 23 456</p>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address" placeholder="Type your home address" autocomplete="street-address" aria-describedby="address-hint" required>
+                    <p class="field-hint" id="address-hint">Ex. Melloveien 47</p>
+                </div>
+
+                <div class="field-row">
+                    <div class="form-field">
+                        <label for="postal-code">Postal code</label>
+                        <input type="text" id="postal-code" name="postalCode" placeholder="Postal code" inputmode="numeric" maxlength="4" autocomplete="postal-code" aria-describedby="postal-code-hint" required>
+                        <p class="field-hint" id="postal-code-hint">Ex. 0661</p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" placeholder="City of residence" autocomplete="address-level2" aria-describedby="city-hint" required>
+                        <p class="field-hint" id="city-hint">Ex. Oslo</p>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="country">Country</label>
+                    <input type="text" id="country" name="country" placeholder="Country of residence" autocomplete="country-name" aria-describedby="country-hint" required>
+                    <p class="field-hint" id="country-hint">Ex. Norway</p>
+                </div>
+            </section>
+
+            <fieldset class="checkout-section payment">
+                <legend class="checkout-subtitle">Payment Method</legend>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="card" required> 
+                        Debit Card/Credit Card
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="vipps">
+                        Vipps
+                </label>
+
+                <p class="field-hint payment-hint" id="payment-hint">Choose one payment method</p>
+            </fieldset>
+        </div>
+
+    <!-- ==== Right: order summary ==== -->
+        <aside class="summary" aria-labelledby="checkout-summary-title">
+            <h2 class="summary-title" id="checkout-summary-title">Order Summary</h2>
+
+            <ul class="summary-items" id="summary-items"></ul>
+            <div class="summary-list">
+                <p class="summary-row">
+                    <span>Delivery</span>
+                    <span>Free</span>
+                </p>
+                <p class="summary-row summary-total">
+                    <span>Total</span>
+                    <span id="checkout-total">2 191.97 kr</span>
+                </p>
+            </div>
+
+            <p class="form-message" id="form-message" role="alert"></p>
+
+            <button type="submit" class="btn btn-primary summary-btn">Complete Purchase</button>
+        </aside>
+
+    </form>
+</main>
     <footer id="site-footer"></footer>
     <script src="../js/main.js" type="module"></script>
+    <script src="../js/checkout.js" type="module"></script>
 </body>
 </html>

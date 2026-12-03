@@ -65,3 +65,12 @@ setTimeout(function () {
     toast.remove();
 }, 2500);
 }
+
+// The price the user pays: the sale price if on sale, otherwise the normal price
+export function getItemPrice(item) {
+if (item.discountedPrice < item.price) {
+    return item.discountedPrice;
+} else {
+    return item.price;
+}
+}

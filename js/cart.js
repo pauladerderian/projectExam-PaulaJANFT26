@@ -3,7 +3,7 @@
 // ==========================================
 
 import { isLoggedIn, getCart, saveCart, getCartCount } from "./storage.js";
-import { formatPrice } from "./ui.js";
+import { formatPrice, getItemPrice } from "./ui.js";
 
 
 // ---------- 1. Only logged-in users can see the cart ----------
@@ -23,15 +23,6 @@ const clearCartBtn = document.querySelector("#clear-cart-btn");
 
 
 // ---------- Small helpers ----------
-
-// The price the user pays: the sale price if on sale, otherwise the normal price
-function getItemPrice(item) {
-if (item.discountedPrice < item.price) {
-    return item.discountedPrice;
-} else {
-    return item.price;
-}
-}
 
 // Update "Cart (3)" in the nav
 function updateCartLink() {
